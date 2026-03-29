@@ -1035,6 +1035,20 @@ export default function App() {
                       />
                     </label>
                     <label className="tag-field">
+                      <div className="tag-field-header">
+                        <span>Etiquetas</span>
+                        <button
+                          type="button"
+                          className="ghost neutral tag-manage"
+                          onClick={() => {
+                            setModalError('');
+                            setShowNewTagInput((current) => !current);
+                          }}
+                          disabled={transactionForm.type === 'TRANSFER'}
+                        >
+                          +
+                        </button>
+                      </div>
                       <div className="tag-selector">
                         <div className="tag-option-list">
                           {state.tags.map((tag) => {
@@ -1052,17 +1066,6 @@ export default function App() {
                             );
                           })}
                         </div>
-                        <button
-                          type="button"
-                          className="ghost neutral tag-manage"
-                          onClick={() => {
-                            setModalError('');
-                            setShowNewTagInput((current) => !current);
-                          }}
-                          disabled={transactionForm.type === 'TRANSFER'}
-                        >
-                          Nueva etiqueta
-                        </button>
                       </div>
                     </label>
                   </div>

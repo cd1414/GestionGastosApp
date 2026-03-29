@@ -587,6 +587,23 @@ input[type="color"] {
   flex-wrap: wrap;
 }
 
+.tag-field {
+  grid-column: 1 / -1;
+}
+
+.tag-field-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tag-field-header .tag-manage {
+  border-radius: 6px;
+  padding: 2px 8px;
+  line-height: 1.2;
+}
+
 .tag-chip-list {
   display: flex;
   flex-wrap: wrap;
