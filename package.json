@@ -1,0 +1,15 @@
+{
+  "name": "gestion-gastos-app",
+  "private": true,
+  "workspaces": ["server", "web"],
+  "scripts": {
+    "dev": "concurrently -n server,web -c red,blue \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:web": "npm --workspace web run dev",
+    "build": "npm --workspace server run build && npm --workspace web run build",
+    "lint": "npm --workspace server run lint && npm --workspace web run lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
