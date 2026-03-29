@@ -196,6 +196,8 @@ export default function App() {
     note: '',
     tagIds: [] as string[]
   });
+  const [showNewTagInput, setShowNewTagInput] = useState(false);
+  const [newTagName, setNewTagName] = useState('');
 
   const [tagForm, setTagForm] = useState({ name: '' });
   const [editingTagId, setEditingTagId] = useState<string | null>(null);
@@ -456,6 +458,33 @@ export default function App() {
     });
   };
 
+  const handleCreateInlineTag = async () => {
+    const candidateName = newTagName.trim();
+    if (!candidateName) {
+      setModalError('El nombre de la etiqueta es obligatorio.');
+      return;
+    }
+    if (!state.activeSpaceId) return;
+    if (transactionForm.tagIds.length >= 5) {
+      setModalError('Selecciona maximo 5 etiquetas.');
+      return;
+    }
+    const existing = state.tags.find((tag) => tag.name.trim().toLowerCase() === candidateName.toLowerCase());
+    if (existing) {
+      if (!transactionForm.tagIds.includes(existing.id)) {
+        setTransactionForm({ ...transactionForm, tagIds: [...transactionForm.tagIds, existing.id] });
+      }
+      setNewTagName('');
+      setShowNewTagInput(false);
+      return;
+    }
+    const created = await createTag(state.activeSpaceId, { name: candidateName });
+    dispatch({ type: 'setTags', tags: [...state.tags, created.tag] });
+    setTransactionForm({ ...transactionForm, tagIds: [...transactionForm.tagIds, created.tag.id] });
+    setNewTagName('');
+    setShowNewTagInput(false);
+  };
+
   const handleCreateTransaction = async () => {
     if (!transactionForm.accountId) {
       setModalError('Selecciona una cuenta.');
@@ -505,6 +534,8 @@ export default function App() {
       const incoming = await createTransaction(state.activeSpaceId, incomingPayload);
       dispatch({ type: 'setTransactions', transactions: [outgoing.transaction, incoming.transaction, ...state.transactions] });
       setTransactionForm({ ...transactionForm, amount: '', note: '', tagIds: [] });
+      setNewTagName('');
+      setShowNewTagInput(false);
       setShowTransactionModal(false);
       setModalError('');
       return;
@@ -868,6 +899,8 @@ export default function App() {
                     note: '',
                     tagIds: []
                   });
+                  setNewTagName('');
+                  setShowNewTagInput(false);
                   setShowTransactionModal(true);
                 }}
               >
@@ -901,6 +934,10 @@ export default function App() {
                             counterpartyAccountId: nextType === 'TRANSFER' ? transactionForm.counterpartyAccountId : '',
                             tagIds: nextType === 'TRANSFER' ? [] : transactionForm.tagIds
                           });
+                          if (nextType === 'TRANSFER') {
+                            setNewTagName('');
+                            setShowNewTagInput(false);
+                          }
                         }}
                       >
                         <option value="EXPENSE">Gasto</option>
@@ -997,26 +1034,8 @@ export default function App() {
                         onChange={(e) => setTransactionForm({ ...transactionForm, note: e.target.value })}
                       />
                     </label>
-                    <label>
+                    <label className="tag-field">
                       <div className="tag-selector">
-                        <div className="tag-chip-list">
-                          {transactionForm.tagIds.map((id) => {
-                            const tag = state.tags.find((t) => t.id === id);
-                            if (!tag) return null;
-                            return (
-                              <button
-                                key={tag.id}
-                                type="button"
-                                className="tag-chip"
-                                onClick={() => handleToggleTag(tag.id)}
-                                disabled={transactionForm.type === 'TRANSFER'}
-                              >
-                                {tag.name}
-                                <span aria-hidden="true">×</span>
-                              </button>
-                            );
-                          })}
-                        </div>
                         <div className="tag-option-list">
                           {state.tags.map((tag) => {
                             const selected = transactionForm.tagIds.includes(tag.id);
@@ -1037,12 +1056,12 @@ export default function App() {
                           type="button"
                           className="ghost neutral tag-manage"
                           onClick={() => {
-                            setShowTransactionModal(false);
                             setModalError('');
-                            dispatch({ type: 'setView', view: 'tags' });
+                            setShowNewTagInput((current) => !current);
                           }}
+                          disabled={transactionForm.type === 'TRANSFER'}
                         >
-                          Administrar etiquetas
+                          Nueva etiqueta
                         </button>
                       </div>
                     </label>
@@ -1050,6 +1069,58 @@ export default function App() {
                   <button className="primary" onClick={handleCreateTransaction}>
                     Guardar transaccion
                   </button>
+                </div>
+              </div>
+            )}
+            {showNewTagInput && (
+              <div
+                className="modal-backdrop"
+                onClick={() => {
+                  setShowNewTagInput(false);
+                  setNewTagName('');
+                  setModalError('');
+                }}
+              >
+                <div className="modal modal-sm" onClick={(e) => e.stopPropagation()}>
+                  <div className="modal-header">
+                    <h3>Nueva etiqueta</h3>
+                    <button
+                      className="ghost neutral"
+                      onClick={() => {
+                        setShowNewTagInput(false);
+                        setNewTagName('');
+                        setModalError('');
+                      }}
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+                  {modalError && <div className="modal-error">{modalError}</div>}
+                  <div className="form-grid single">
+                    <label>
+                      Nombre
+                      <input
+                        value={newTagName}
+                        placeholder="Ej: Super"
+                        onChange={(e) => setNewTagName(e.target.value)}
+                      />
+                    </label>
+                  </div>
+                  <div className="modal-actions">
+                    <button
+                      className="ghost neutral"
+                      onClick={() => {
+                        setShowNewTagInput(false);
+                        setNewTagName('');
+                        setModalError('');
+                      }}
+                    >
+                      Cancelar
+                    </button>
+                    <button className="primary" onClick={handleCreateInlineTag}>
+                      Guardar etiqueta
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

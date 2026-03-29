@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap");
 
 :root {
   --bg: #f6f1ea;
@@ -17,8 +17,13 @@
 
 body {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
-  background: radial-gradient(circle at top, #fff6eb, #f0e7dd 60%, #e8dccf 100%);
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(
+    circle at top,
+    #fff6eb,
+    #f0e7dd 60%,
+    #e8dccf 100%
+  );
   color: var(--ink);
 }
 
@@ -81,7 +86,7 @@ select {
   font-size: 1rem;
 }
 
-input[type='color'] {
+input[type="color"] {
   padding: 0;
   width: 52px;
   height: 42px;
@@ -270,6 +275,10 @@ input[type='color'] {
   gap: 16px;
 }
 
+.modal-sm {
+  width: min(420px, 100%);
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -298,6 +307,16 @@ input[type='color'] {
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.form-grid.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
 }
 
 .checkbox {
@@ -362,11 +381,16 @@ input[type='color'] {
 }
 
 .list-row-3 {
-  grid-template-columns: minmax(160px, 1.2fr) minmax(180px, 1.2fr) minmax(140px, 0.8fr);
+  grid-template-columns: minmax(160px, 1.2fr) minmax(180px, 1.2fr) minmax(
+      140px,
+      0.8fr
+    );
 }
 
 .list-row-4 {
-  grid-template-columns: minmax(200px, 1.6fr) minmax(140px, 1fr) minmax(140px, 0.9fr) minmax(120px, 0.7fr);
+  grid-template-columns:
+    minmax(200px, 1.6fr) minmax(140px, 1fr) minmax(140px, 0.9fr)
+    minmax(120px, 0.7fr);
 }
 
 .list-header.list-row-2,
@@ -417,7 +441,6 @@ input[type='color'] {
   color: var(--muted);
   margin-top: 6px;
 }
-
 
 .muted {
   color: var(--muted);
@@ -558,8 +581,10 @@ input[type='color'] {
 }
 
 .tag-selector {
-  display: grid;
+  display: flex;
+  align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .tag-chip-list {
@@ -591,6 +616,8 @@ input[type='color'] {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  flex: 1 1 420px;
+  min-width: 100%;
 }
 
 .tag-option {
@@ -623,6 +650,7 @@ input[type='color'] {
 
 .tag-manage {
   width: fit-content;
+  flex-shrink: 0;
 }
 
 .icon-preview {
