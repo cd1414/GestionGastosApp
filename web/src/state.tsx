@@ -11,6 +11,8 @@ export type ViewKey =
   | 'reports'
   | 'alerts';
 
+export type PeriodType = 'month' | 'year';
+
 type AppState = {
   token: string | null;
   userName: string;
@@ -27,6 +29,7 @@ type AppState = {
   error: string;
   view: ViewKey;
   month: string;
+  periodType: PeriodType;
 };
 
 const initialState: AppState = {
@@ -44,7 +47,8 @@ const initialState: AppState = {
   loading: false,
   error: '',
   view: 'dashboard',
-  month: new Date().toISOString().slice(0, 7)
+  month: new Date().toISOString().slice(0, 7),
+  periodType: 'month'
 };
 
 type Action =
@@ -62,7 +66,8 @@ type Action =
   | { type: 'setLoading'; loading: boolean }
   | { type: 'setError'; error: string }
   | { type: 'setView'; view: ViewKey }
-  | { type: 'setMonth'; month: string };
+  | { type: 'setMonth'; month: string }
+  | { type: 'setPeriodType'; periodType: PeriodType };
 
 function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
@@ -96,6 +101,8 @@ function reducer(state: AppState, action: Action): AppState {
       return { ...state, view: action.view };
     case 'setMonth':
       return { ...state, month: action.month };
+    case 'setPeriodType':
+      return { ...state, periodType: action.periodType };
     default:
       return state;
   }

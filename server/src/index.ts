@@ -537,12 +537,19 @@ app.get('/spaces/:spaceId/reports/summary', async (req, res) => {
   const userId = (req as any).userId as string;
   const { spaceId } = req.params;
   const month = String(req.query.month || '');
-  if (!/^\d{4}-\d{2}$/.test(month)) {
-    return res.status(400).json({ error: 'Invalid month format' });
+  const year = String(req.query.year || '');
+  let start: Date | null = null;
+  let end: Date | null = null;
+  if (/^\d{4}$/.test(year)) {
+    start = new Date(`${year}-01-01T00:00:00.000Z`);
+    end = new Date(`${Number(year) + 1}-01-01T00:00:00.000Z`);
+  } else if (/^\d{4}-\d{2}$/.test(month)) {
+    start = new Date(`${month}-01T00:00:00.000Z`);
+    end = new Date(start);
+    end.setMonth(end.getMonth() + 1);
+  } else {
+    return res.status(400).json({ error: 'Invalid period format' });
   }
-  const start = new Date(`${month}-01T00:00:00.000Z`);
-  const end = new Date(start);
-  end.setMonth(end.getMonth() + 1);
 
   const totalsByCategory = await prisma.transaction.groupBy({
     by: ['categoryId'],
