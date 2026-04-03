@@ -205,10 +205,14 @@ input[type="color"] {
   color: var(--muted);
 }
 
-.month-selectors {
+.period-selectors {
   display: grid;
-  grid-template-columns: 1fr 100px;
+  grid-template-columns: 140px 1fr 100px;
   gap: 8px;
+}
+
+.period-selectors--year {
+  grid-template-columns: 140px 100px;
 }
 
 .cards {

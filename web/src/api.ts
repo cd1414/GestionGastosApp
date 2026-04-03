@@ -200,6 +200,10 @@ export async function fetchAlerts(spaceId: string) {
   return apiFetch(`/spaces/${spaceId}/alerts`) as Promise<{ alerts: Alert[] }>;
 }
 
-export async function fetchReportSummary(spaceId: string, month: string) {
-  return apiFetch(`/spaces/${spaceId}/reports/summary?month=${month}`) as Promise<ReportSummary>;
+export async function fetchReportSummary(spaceId: string, period: { month?: string; year?: string }) {
+  const search = new URLSearchParams();
+  if (period.year) search.set('year', period.year);
+  if (period.month) search.set('month', period.month);
+  const suffix = search.toString() ? `?${search.toString()}` : '';
+  return apiFetch(`/spaces/${spaceId}/reports/summary${suffix}`) as Promise<ReportSummary>;
 }
